@@ -1,0 +1,207 @@
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"><ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <Button
+            android:id="@+id/btn_scan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scan"
+
+            android:layout_centerHorizontal="true"/>
+
+        <FrameLayout
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="24dp">
+
+            <ImageView
+                android:id="@+id/product_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Product Image" />
+
+            <ImageButton
+                android:id="@+id/favorite_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="8dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/fav_button_background"
+                android:paddingTop="4dp"
+                android:src="@drawable/ic_heart_outline"
+                android:contentDescription="Favorite"
+                android:visibility="gone"/>
+            <ImageButton
+                android:id="@+id/compare_button"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="8dp"
+                android:scaleType="centerInside"
+                android:background="@drawable/fav_button_background"
+                android:paddingTop="4dp"
+                android:src="@drawable/ic_compare_outline"
+                android:contentDescription="Compare" />
+
+        </FrameLayout>
+
+
+
+        <TextView
+            android:id="@+id/product_name_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/product_image"
+            android:layout_marginTop="24dp"
+            android:layout_centerHorizontal="true"
+            android:text="Product Name"
+            android:textSize="18sp"/>
+
+        <TextView
+            android:id="@+id/ingredients_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/product_name_text"
+            android:layout_marginTop="16dp"
+            android:layout_centerHorizontal="true"
+            android:text="Ingredients"
+            android:textSize="16sp"/>
+        <TextView
+            android:id="@+id/prices_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Prices across stores: "
+            android:textSize="16sp"
+            android:layout_marginTop="24dp"
+            android:visibility="gone"/>
+        <LinearLayout
+            android:id="@+id/prices_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"/>
+        <TextView
+            android:id="@+id/no_prices_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No price information available."
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/btn_report_price"
+            android:text="Report a price"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/mode_prompt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ingredients_text"
+            android:layout_marginTop="24dp"
+            android:text="Choose type of recommendation: "
+            android:textSize="16sp"
+            android:visibility="gone"/>
+        <HorizontalScrollView
+            android:id="@+id/mode_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/mode_prompt"
+            android:visibility="gone"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/mode_button_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"/>
+
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/recommended_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ingredients_text"
+            android:layout_marginTop="24dp"
+            android:text="You might also like:"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/recommendation_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/recommended_title"
+            android:orientation="vertical"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/no_recommendations_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No recommendations available."
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</ScrollView>
+    <LinearLayout
+        android:id="@+id/comparison_widget"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/compare_widget_background"
+        android:padding="6dp"
+        android:elevation="8dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_margin="8dp"
+        android:gravity="center_horizontal">
+        <ImageButton
+            android:id="@+id/btn_clear_compare"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:contentDescription="Clear Comparison"/>
+
+        <ImageView
+            android:id="@+id/compare_img_1"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:src="@drawable/placeholder_image"
+            android:layout_marginBottom="6dp" />
+
+        <ImageView
+            android:id="@+id/compare_img_2"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:src="@drawable/placeholder_image"
+            android:layout_marginBottom="6dp" />
+
+        <Button
+            android:id="@+id/btn_launch_compare"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:text="Compare"
+            android:textSize="11sp"
+            android:enabled="false"
+            android:backgroundTint="?attr/colorPrimary"/>
+    </LinearLayout>
+
+</FrameLayout>
